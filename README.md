@@ -20,11 +20,16 @@ threebot-catalog/
 │   ├── connector.schema.json   # JSON Schema for connectors/*.json
 │   └── template.schema.json    # JSON Schema for templates/*.json
 ├── scripts/
-│   └── build-index.mjs         # Zero-dependency strict validator & deterministic index builder
+│   ├── build-index.mjs         # Zero-dependency strict validator & deterministic index builder
+│   └── build-index.test.mjs    # Node unit tests for schema, URL, secret/PII, and SVG validation
 ├── v1/
+│   ├── icons/                  # Self-contained dark-mode-legible SVG brand logos (<id>.svg)
 │   └── index.json              # Compiled deterministic catalog index consumed by Threebot
-└── .github/workflows/
-    └── validate.yml            # CI validation & index freshness check
+└── .github/
+    ├── ISSUE_TEMPLATE/         # Structured submission forms for connectors & templates
+    ├── PULL_REQUEST_TEMPLATE.md
+    └── workflows/
+        └── validate.yml        # CI validation, tests, and threebot.dev landing redeploy hook
 ```
 
 ## Connector Trust Tiers & Security Model
@@ -71,27 +76,49 @@ Each template includes:
 | `recommendedSkills` | Array of skill slugs (`^[a-z0-9][a-z0-9-]{0,62}$`). |
 | `author` | `{ name, handle?, url? }` (HTTPS URL only if provided). |
 
+## Connector Icons (`v1/icons/<id>.svg`)
+
+Curated connectors include a self-contained SVG logo at `v1/icons/<id>.svg` referenced via optional `icon` and `iconUrl` fields:
+
+- Square `viewBox` (e.g. `0 0 24 24`) that stays legible on dark `#141418` cards (avoid uncontrasted `#000` dark-only strokes/fills).
+- Strict SVG hygiene enforced by CI: `< 8 KB`, zero `<script>`, zero `on*` event attributes, zero `<foreignObject>`, zero `javascript:`/`data:` URIs, and zero external `http(s)://` references outside `xmlns="http://www.w3.org/2000/svg"`.
+- If a connector sets `icon: "v1/icons/<id>.svg"` and omits `iconUrl`, `scripts/build-index.mjs` automatically derives `iconUrl` to `https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/<id>.svg`.
+
 ## Contributing
 
-You can contribute directly from Threebot's **Share as Template** button (which opens a pre-filled PR form here), or manually via git:
+You can submit a new MCP Connector (`threebot-connector-v1`) or Bot Template (`threebot-template-v2`) through any of these paths:
+
+### Option 1: Interactive Submitter on `threebot.dev/catalog/`
+
+Visit [threebot.dev/catalog/](https://threebot.dev/catalog/) to browse the catalog and use the interactive JSON builder and validator (which can open a pre-filled PR or GitHub Issue directly). You can also use Threebot's built-in **Share as Template** button.
+
+### Option 2: GitHub Issue Forms (No Git Required)
+
+Open a structured submission issue directly on GitHub:
+
+- [Submit MCP Connector](https://github.com/swk-tools/threebot-catalog/issues/new?template=submit-connector.yml)
+- [Submit Bot Template](https://github.com/swk-tools/threebot-catalog/issues/new?template=submit-template.yml)
+
+### Option 3: Pull Request (Direct via Git)
 
 1. Fork this repository and create a branch.
-2. Add or edit a connector under `connectors/<id>.json` or a template under `templates/<id>.json`.
-   - Never include API keys, OAuth secrets, internal hostnames, or personal data.
-   - Ensure every `recommendedConnectors` ID exists in `connectors/`.
+2. Add or edit a connector under `connectors/<id>.json` (with an optional brand SVG at `v1/icons/<id>.svg`) or a template under `templates/<id>.json`.
+   - Never include API keys, OAuth secrets, bearer tokens, embedded URL credentials, internal hostnames, or personal email addresses/PII.
+   - Ensure all URLs use public `https://` endpoints and every `recommendedConnectors` ID exists in `connectors/`.
 3. Run the validator and rebuild `v1/index.json` (requires Node.js >= 22):
 
    ```bash
    node scripts/build-index.mjs
    ```
 
-4. Verify deterministic output passes CI check:
+4. Verify deterministic output and run the validation test suite:
 
    ```bash
    node scripts/build-index.mjs --check
+   node --test scripts/build-index.test.mjs
    ```
 
-5. Open a Pull Request. CI automatically validates every file against `schemas/` and security rules.
+5. Open a Pull Request. CI automatically validates schemas, URLs, secret/PII rules, SVG safety, and `v1/index.json` freshness. Merging to `main` triggers an automatic `threebot.dev/catalog/` redeploy (with a daily cron fallback).
 
 ## License
 

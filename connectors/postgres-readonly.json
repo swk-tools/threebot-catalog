@@ -10,6 +10,8 @@
   "vendor": "Model Context Protocol Community",
   "homepage": "https://modelcontextprotocol.io",
   "docsUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres",
+  "icon": "v1/icons/postgres-readonly.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/postgres-readonly.svg",
   "tags": ["postgres", "sql", "readonly", "database"],
   "command": "npx",
   "args": ["-y", "@modelcontextprotocol/server-postgres"],

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse & Submit on threebot.dev/catalog/
+    url: https://threebot.dev/catalog/
+    about: Browse curated MCP Connectors and Bot Templates, or use the interactive JSON builder and submitter.
+  - name: Contributing Guide & Schemas
+    url: https://github.com/swk-tools/threebot-catalog#contributing
+    about: Schema reference, security requirements, and Pull Request workflow.

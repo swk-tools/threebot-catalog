@@ -10,6 +10,8 @@
   "vendor": "GitHub",
   "homepage": "https://github.com",
   "docsUrl": "https://github.com/github/github-mcp-server",
+  "icon": "v1/icons/github.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/github.svg",
   "tags": ["git", "prs", "issues", "ci", "code"],
   "url": "https://api.githubcopilot.com/mcp/",
   "auth": {

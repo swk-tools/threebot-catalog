@@ -1,0 +1,99 @@
+name: Submit Bot Template
+description: Propose a new Bot Template (threebot-template-v2) for the Threebot Catalog.
+title: "[Template] "
+labels:
+  - submission
+  - template
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a new Bot Template (`threebot-template-v2`) to the Threebot Curated Catalog.
+        You can also build and validate your JSON interactively at [threebot.dev/catalog/](https://threebot.dev/catalog/).
+
+  - type: input
+    id: id
+    attributes:
+      label: Template Slug (`id`)
+      description: Lowercase slug matching `^[a-z][a-z0-9-]{1,62}$` (used as `templates/<id>.json`).
+      placeholder: e.g. pr-security-reviewer
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Bot Name
+      description: Display name for the Bot (2–80 characters).
+      placeholder: e.g. PR Security Reviewer
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Primary template category matching `TEMPLATE_CATEGORIES`.
+      options:
+        - Engineering
+        - Ops
+        - Research
+        - Inbox/Comms
+        - Personal
+        - Finance
+        - Content
+    validations:
+      required: true
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary / Tagline
+      description: Crisp one-line summary shown on catalog cards (6–140 characters).
+      placeholder: Audits pull requests for security regressions and missing tests.
+    validations:
+      required: true
+
+  - type: textarea
+    id: json
+    attributes:
+      label: Full Template JSON (`threebot-template-v2`)
+      description: Complete JSON document conforming to `schemas/template.schema.json`.
+      render: json
+      placeholder: |
+        {
+          "schemaVersion": "threebot-template-v2",
+          "id": "my-bot-template",
+          "name": "My Bot Template",
+          "tagline": "Concise one-line description of what this Bot does.",
+          "category": "Engineering",
+          "avatar": { "kind": "object", "preset": "shield", "color": "blue" },
+          "instructions": {
+            "does": "What this Bot focuses on.",
+            "doesNot": "What this Bot refuses or avoids.",
+            "style": "Tone and formatting guidance."
+          },
+          "starterPrompts": [
+            "First starter prompt example.",
+            "Second starter prompt example.",
+            "Third starter prompt example."
+          ],
+          "recommendedConnectors": ["github"],
+          "recommendedSkills": [],
+          "author": { "name": "Your Name", "handle": "@your-handle" }
+        }
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: security_checklist
+    attributes:
+      label: Security & Zero-Secrets Confirmation
+      description: Every catalog entry is public and audited by CI.
+      options:
+        - label: This submission contains zero API keys, tokens, credentials, internal hostnames, or personal email/PII.
+          required: true
+        - label: Any author or reference URLs use public `https://` endpoints only.
+          required: true
+        - label: All `recommendedConnectors` reference valid connector IDs in `connectors/` (or an accompanying connector submission).
+          required: true

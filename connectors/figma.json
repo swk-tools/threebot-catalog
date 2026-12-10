@@ -10,6 +10,8 @@
   "vendor": "Figma",
   "homepage": "https://www.figma.com",
   "docsUrl": "https://help.figma.com/hc/en-us/articles/32132100833559",
+  "icon": "v1/icons/figma.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/figma.svg",
   "tags": ["design", "ui", "tokens", "specs"],
   "url": "https://mcp.figma.com/mcp",
   "auth": {

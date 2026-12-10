@@ -10,6 +10,8 @@
   "vendor": "Sentry",
   "homepage": "https://sentry.io",
   "docsUrl": "https://docs.sentry.io/product/sentry-mcp/",
+  "icon": "v1/icons/sentry.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/sentry.svg",
   "tags": ["errors", "monitoring", "traces", "alerts"],
   "url": "https://mcp.sentry.dev/mcp",
   "auth": {

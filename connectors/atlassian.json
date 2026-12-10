@@ -10,6 +10,8 @@
   "vendor": "Atlassian",
   "homepage": "https://www.atlassian.com",
   "docsUrl": "https://support.atlassian.com/atlassian-rovo-mcp-server/",
+  "icon": "v1/icons/atlassian.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/atlassian.svg",
   "tags": ["jira", "confluence", "issues", "wiki"],
   "url": "https://mcp.atlassian.com/v1/mcp",
   "auth": {

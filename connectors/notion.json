@@ -10,6 +10,8 @@
   "vendor": "Notion",
   "homepage": "https://www.notion.so",
   "docsUrl": "https://developers.notion.com/docs/mcp",
+  "icon": "v1/icons/notion.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/notion.svg",
   "tags": ["docs", "wiki", "databases", "notes"],
   "url": "https://mcp.notion.com/mcp",
   "auth": {

@@ -10,6 +10,8 @@
   "vendor": "Model Context Protocol Community",
   "homepage": "https://drive.google.com",
   "docsUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/gdrive",
+  "icon": "v1/icons/google-drive.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/google-drive.svg",
   "tags": ["drive", "docs", "sheets", "files"],
   "command": "npx",
   "args": ["-y", "@modelcontextprotocol/server-gdrive"],
