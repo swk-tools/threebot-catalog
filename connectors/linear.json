@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "linear",
+  "name": "Linear",
+  "description": "Triage issues, inspect project milestones, read cycle progress, and draft status updates via Linear's official OAuth MCP server.",
+  "category": "Development",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Linear",
+  "homepage": "https://linear.app",
+  "docsUrl": "https://linear.app/docs/mcp",
+  "tags": ["issues", "roadmap", "sprints", "triage"],
+  "url": "https://mcp.linear.app/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Authorize with your Linear workspace account."
+  }
+}

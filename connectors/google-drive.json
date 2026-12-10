@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "google-drive",
+  "name": "Google Drive",
+  "description": "Search files, read Google Docs and Sheets as text/CSV, and reference shared Drive folders via the community Google Drive MCP server.",
+  "category": "Knowledge",
+  "trustTier": "community-stdio",
+  "transport": "stdio",
+  "requiresReview": true,
+  "vendor": "Model Context Protocol Community",
+  "homepage": "https://drive.google.com",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/gdrive",
+  "tags": ["drive", "docs", "sheets", "files"],
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-gdrive"],
+  "env": [
+    {
+      "name": "GDRIVE_CREDENTIALS_PATH",
+      "description": "Local path to your Google Cloud OAuth desktop credentials JSON file.",
+      "required": true,
+      "secret": false,
+      "placeholder": "/path/to/gcp-oauth.keys.json"
+    }
+  ],
+  "securityNotes": "Runs a local Node.js process via npx that authenticates against Google Drive using local OAuth credentials at GDRIVE_CREDENTIALS_PATH. Restrict OAuth consent to drive.readonly."
+}

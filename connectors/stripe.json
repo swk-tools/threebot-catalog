@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "stripe",
+  "name": "Stripe",
+  "description": "Inspect subscriptions, invoices, refunds, disputes, and revenue metrics via Stripe's official hosted MCP endpoint.",
+  "category": "Finance",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Stripe",
+  "homepage": "https://stripe.com",
+  "docsUrl": "https://docs.stripe.com/mcp",
+  "tags": ["billing", "payments", "mrr", "invoices"],
+  "url": "https://mcp.stripe.com",
+  "auth": {
+    "type": "oauth",
+    "note": "Sign in with Stripe Connect OAuth and pick read-only or restricted scopes."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "memory",
+  "name": "Memory / Knowledge Graph",
+  "description": "Persist structured entities, relations, and observations across sessions in a local JSONL knowledge graph.",
+  "category": "Knowledge",
+  "trustTier": "community-stdio",
+  "transport": "stdio",
+  "requiresReview": true,
+  "vendor": "Model Context Protocol Community",
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+  "tags": ["memory", "graph", "notes", "local"],
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-memory"],
+  "env": [
+    {
+      "name": "MEMORY_FILE_PATH",
+      "description": "Optional path to the local JSONL knowledge graph file.",
+      "required": false,
+      "secret": false,
+      "placeholder": "./memory.jsonl"
+    }
+  ],
+  "securityNotes": "Runs a local Node.js process via npx that reads and writes the JSONL file at MEMORY_FILE_PATH (or its default working-directory file). Do not store secrets in graph notes."
+}

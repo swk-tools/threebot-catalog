@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "postgres-readonly",
+  "name": "PostgreSQL (Read-Only)",
+  "description": "Inspect PostgreSQL table schemas and execute read-only SQL diagnostics using the reference MCP PostgreSQL server.",
+  "category": "Data",
+  "trustTier": "community-stdio",
+  "transport": "stdio",
+  "requiresReview": true,
+  "vendor": "Model Context Protocol Community",
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres",
+  "tags": ["postgres", "sql", "readonly", "database"],
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-postgres"],
+  "env": [
+    {
+      "name": "POSTGRES_URL",
+      "description": "Read-only PostgreSQL connection URI (always use a least-privilege read-only database role).",
+      "required": true,
+      "secret": true,
+      "placeholder": "postgresql://readonly@localhost:5432/mydb"
+    }
+  ],
+  "securityNotes": "Spawns a local Node.js process that connects directly to the database in POSTGRES_URL. Always supply a strictly read-only role and avoid production superuser credentials."
+}

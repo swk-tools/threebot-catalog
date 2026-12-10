@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "playwright",
+  "name": "Playwright",
+  "description": "Navigate pages, capture accessibility snapshots, inspect DOM state, and run browser QA flows locally with Playwright MCP.",
+  "category": "Browser & Automation",
+  "trustTier": "community-stdio",
+  "transport": "stdio",
+  "requiresReview": true,
+  "vendor": "Microsoft Playwright",
+  "homepage": "https://playwright.dev",
+  "docsUrl": "https://github.com/microsoft/playwright-mcp",
+  "tags": ["browser", "automation", "testing", "qa"],
+  "command": "npx",
+  "args": ["-y", "@playwright/mcp@latest"],
+  "env": [],
+  "securityNotes": "Launches a local browser automation process via npx with outbound network access. Review which URLs your Bots visit and keep sensitive browser profiles isolated."
+}

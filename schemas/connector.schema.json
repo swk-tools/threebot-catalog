@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/schemas/connector.schema.json",
+  "title": "Threebot Curated MCP Connector",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "description",
+    "category",
+    "trustTier",
+    "transport",
+    "requiresReview",
+    "vendor",
+    "homepage",
+    "docsUrl",
+    "tags"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "threebot-connector-v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Development",
+        "Knowledge",
+        "Finance",
+        "Design",
+        "Infrastructure",
+        "Data",
+        "Local & Files",
+        "Browser & Automation",
+        "Communication"
+      ]
+    },
+    "trustTier": {
+      "type": "string",
+      "enum": ["official-http-oauth", "community-stdio"]
+    },
+    "transport": {
+      "type": "string",
+      "enum": ["http", "stdio"]
+    },
+    "requiresReview": {
+      "type": "boolean"
+    },
+    "vendor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "docsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
+      },
+      "uniqueItems": true
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["oauth", "bearer", "none"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "headers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/variableDecl"
+      }
+    },
+    "command": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "args": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "env": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/$defs/variableDecl"
+      }
+    },
+    "securityNotes": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "trustTier": { "const": "official-http-oauth" } }
+      },
+      "then": {
+        "required": ["url", "auth"],
+        "properties": {
+          "transport": { "const": "http" },
+          "requiresReview": { "const": false }
+        },
+        "not": {
+          "anyOf": [
+            { "required": ["command"] },
+            { "required": ["args"] },
+            { "required": ["env"] }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "trustTier": { "const": "community-stdio" } }
+      },
+      "then": {
+        "required": ["command", "args", "env", "securityNotes"],
+        "properties": {
+          "transport": { "const": "stdio" },
+          "requiresReview": { "const": true }
+        },
+        "not": {
+          "anyOf": [
+            { "required": ["url"] },
+            { "required": ["headers"] },
+            { "required": ["auth"] }
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "variableDecl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "required", "secret"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,63}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "secret": {
+          "type": "boolean"
+        },
+        "placeholder": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    }
+  }
+}

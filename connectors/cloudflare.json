@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "description": "Search Cloudflare documentation, inspect Workers, R2, DNS, and edge security guidance through Cloudflare's official MCP server.",
+  "category": "Infrastructure",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Cloudflare",
+  "homepage": "https://www.cloudflare.com",
+  "docsUrl": "https://developers.cloudflare.com/agents/model-context-protocol/",
+  "tags": ["edge", "workers", "dns", "docs"],
+  "url": "https://docs.mcp.cloudflare.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Connect via Cloudflare's hosted remote MCP endpoint."
+  }
+}

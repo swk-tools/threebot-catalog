@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "notion",
+  "name": "Notion",
+  "description": "Search workspace pages, read and update databases, draft specifications, and summarize team docs through Notion's hosted MCP endpoint.",
+  "category": "Knowledge",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Notion",
+  "homepage": "https://www.notion.so",
+  "docsUrl": "https://developers.notion.com/docs/mcp",
+  "tags": ["docs", "wiki", "databases", "notes"],
+  "url": "https://mcp.notion.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Sign in to select which Notion pages and databases your Bots can access."
+  }
+}

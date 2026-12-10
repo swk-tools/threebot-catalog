@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "tuyo",
+  "name": "Tuyo",
+  "description": "Query treasury balances, inspect transactions, review accounting movements, and monitor financial workflows via Tuyo's official MCP server.",
+  "category": "Finance",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Tuyo",
+  "homepage": "https://tuyo.com",
+  "docsUrl": "https://docs.tuyo.com",
+  "tags": ["treasury", "accounting", "payments", "finance"],
+  "url": "https://mcp.tuyo.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Authenticate with your Tuyo workspace via OAuth."
+  }
+}

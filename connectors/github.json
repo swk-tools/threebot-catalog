@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "github",
+  "name": "GitHub",
+  "description": "Read repositories, review pull requests, inspect CI workflows, triage issues, and search code via GitHub's official remote MCP server.",
+  "category": "Development",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "GitHub",
+  "homepage": "https://github.com",
+  "docsUrl": "https://github.com/github/github-mcp-server",
+  "tags": ["git", "prs", "issues", "ci", "code"],
+  "url": "https://api.githubcopilot.com/mcp/",
+  "auth": {
+    "type": "oauth",
+    "note": "Sign in with your GitHub account via OAuth."
+  }
+}

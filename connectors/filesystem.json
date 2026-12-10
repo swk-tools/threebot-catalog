@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "filesystem",
+  "name": "Filesystem",
+  "description": "Read, search, and edit files strictly within explicitly allowlisted local directories using the reference MCP Filesystem server.",
+  "category": "Local & Files",
+  "trustTier": "community-stdio",
+  "transport": "stdio",
+  "requiresReview": true,
+  "vendor": "Model Context Protocol Community",
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+  "tags": ["files", "local", "workspace", "stdio"],
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"],
+  "env": [],
+  "securityNotes": "Runs a local Node.js process via npx with read/write access to the directory paths listed in args. Replace /path/to/allowed/dir with the narrowest folder you intend to share."
+}

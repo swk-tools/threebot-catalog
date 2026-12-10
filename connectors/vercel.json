@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "vercel",
+  "name": "Vercel",
+  "description": "Inspect deployments, build logs, preview URLs, environment settings, and project status through Vercel's official MCP server.",
+  "category": "Infrastructure",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Vercel",
+  "homepage": "https://vercel.com",
+  "docsUrl": "https://vercel.com/docs/mcp/vercel-mcp",
+  "tags": ["deployments", "hosting", "logs", "preview"],
+  "url": "https://mcp.vercel.com",
+  "auth": {
+    "type": "oauth",
+    "note": "Sign in with your Vercel team or personal account via OAuth."
+  }
+}

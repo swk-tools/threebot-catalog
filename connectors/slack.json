@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "slack",
+  "name": "Slack",
+  "description": "List channels, read thread history, search workspace conversations, and draft summaries through the community Slack MCP server.",
+  "category": "Communication",
+  "trustTier": "community-stdio",
+  "transport": "stdio",
+  "requiresReview": true,
+  "vendor": "Model Context Protocol Community",
+  "homepage": "https://slack.com",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack",
+  "tags": ["slack", "chat", "messages", "team"],
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-slack"],
+  "env": [
+    {
+      "name": "SLACK_BOT_TOKEN",
+      "description": "Slack Bot User OAuth token (xoxb-...) with least-privilege channel scopes.",
+      "required": true,
+      "secret": true,
+      "placeholder": "xoxb-your-bot-token"
+    },
+    {
+      "name": "SLACK_TEAM_ID",
+      "description": "Slack workspace Team ID (starts with T).",
+      "required": true,
+      "secret": false,
+      "placeholder": "T01234567"
+    }
+  ],
+  "securityNotes": "Spawns a local Node.js process that calls the Slack Web API using SLACK_BOT_TOKEN. Prefer read-only scopes unless you explicitly want Bots to post messages."
+}

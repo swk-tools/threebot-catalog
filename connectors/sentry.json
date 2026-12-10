@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "sentry",
+  "name": "Sentry",
+  "description": "Investigate production exceptions, stack traces, release regressions, and issue trends directly via Sentry's official MCP server.",
+  "category": "Infrastructure",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Sentry",
+  "homepage": "https://sentry.io",
+  "docsUrl": "https://docs.sentry.io/product/sentry-mcp/",
+  "tags": ["errors", "monitoring", "traces", "alerts"],
+  "url": "https://mcp.sentry.dev/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Authorize with your Sentry organization via OAuth."
+  }
+}

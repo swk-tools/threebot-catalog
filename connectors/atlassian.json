@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "atlassian",
+  "name": "Atlassian",
+  "description": "Search and summarize Jira issues, sprints, and Confluence spaces through Atlassian's official remote Rovo MCP server.",
+  "category": "Development",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Atlassian",
+  "homepage": "https://www.atlassian.com",
+  "docsUrl": "https://support.atlassian.com/atlassian-rovo-mcp-server/",
+  "tags": ["jira", "confluence", "issues", "wiki"],
+  "url": "https://mcp.atlassian.com/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Authenticate with your Atlassian Cloud workspace via OAuth."
+  }
+}

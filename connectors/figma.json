@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "figma",
+  "name": "Figma",
+  "description": "Inspect design frames, extract tokens and component specs, and compare shipped UI against Figma files using Figma's official MCP server.",
+  "category": "Design",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Figma",
+  "homepage": "https://www.figma.com",
+  "docsUrl": "https://help.figma.com/hc/en-us/articles/32132100833559",
+  "tags": ["design", "ui", "tokens", "specs"],
+  "url": "https://mcp.figma.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Connect your Figma account with read access to selected files."
+  }
+}

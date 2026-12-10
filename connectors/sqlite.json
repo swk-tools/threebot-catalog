@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "sqlite",
+  "name": "SQLite",
+  "description": "Query local SQLite databases, inspect tables, and run lightweight analytics via the community Python SQLite MCP server.",
+  "category": "Data",
+  "trustTier": "community-stdio",
+  "transport": "stdio",
+  "requiresReview": true,
+  "vendor": "Model Context Protocol Community",
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite",
+  "tags": ["sqlite", "sql", "local", "database"],
+  "command": "uvx",
+  "args": ["mcp-server-sqlite", "--db-path", "/path/to/database.db"],
+  "env": [],
+  "securityNotes": "Executes a local Python process via uvx that opens the SQLite file specified by --db-path. Point it only at a non-sensitive or backed-up SQLite file."
+}
