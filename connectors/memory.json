@@ -10,6 +10,8 @@
   "vendor": "Model Context Protocol Community",
   "homepage": "https://modelcontextprotocol.io",
   "docsUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+  "icon": "v1/icons/memory.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/memory.svg",
   "tags": ["memory", "graph", "notes", "local"],
   "command": "npx",
   "args": ["-y", "@modelcontextprotocol/server-memory"],

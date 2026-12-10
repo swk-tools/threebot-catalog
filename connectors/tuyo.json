@@ -10,6 +10,8 @@
   "vendor": "Tuyo",
   "homepage": "https://tuyo.com",
   "docsUrl": "https://docs.tuyo.com",
+  "icon": "v1/icons/tuyo.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/tuyo.svg",
   "tags": ["treasury", "accounting", "payments", "finance"],
   "url": "https://mcp.tuyo.com/mcp",
   "auth": {

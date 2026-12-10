@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 // Validates every connectors/*.json and templates/*.json file against strict security & schema rules,
 // and generates deterministic v1/index.json. Pass --check in CI to fail if v1/index.json is stale.
+import { readFileSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CONNECTORS_DIR = path.join(ROOT, "connectors");
-const TEMPLATES_DIR = path.join(ROOT, "templates");
-const INDEX_FILE = path.join(ROOT, "v1", "index.json");
+const REPO_RAW_BASE = "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/";
+const REPO_ICON_PATH_RE = /^v1\/icons\/([a-z][a-z0-9_-]{0,47})\.svg$/;
+const MAX_SVG_BYTES = 8 * 1024;
 
-const CONNECTOR_CATEGORIES = [
+export const CONNECTOR_CATEGORIES = [
   "Development",
   "Knowledge",
   "Finance",
@@ -22,7 +23,7 @@ const CONNECTOR_CATEGORIES = [
   "Communication",
 ];
 
-const TEMPLATE_CATEGORIES = [
+export const TEMPLATE_CATEGORIES = [
   "Engineering",
   "Ops",
   "Research",
@@ -61,14 +62,188 @@ const SHELL_INTERPRETERS = new Set(["sh", "bash", "zsh", "dash", "ksh", "fish", 
 const ALLOWED_STDIO_COMMANDS = new Set(["npx", "uvx", "node", "python", "python3", "deno", "bunx", "docker"]);
 const COMPOSED_INSTRUCTIONS_MAX = 12_000;
 
-function isPrivateOrMetadataHost(hostname) {
-  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+const PLACEHOLDER_EMAIL_DOMAINS = new Set([
+  "example.com",
+  "example.org",
+  "example.net",
+]);
+
+const SECRET_PATTERNS = [
+  {
+    label: "API key (sk-...)",
+    re: /(?<![A-Za-z0-9_-])sk-(?:proj-|ant-[a-z0-9]+-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}(?![A-Za-z0-9_-])/,
+  },
+  {
+    label: "Stripe live key",
+    re: /(?<![A-Za-z0-9_])(?:sk|rk)_live_[A-Za-z0-9]{16,}(?![A-Za-z0-9])/,
+  },
+  {
+    label: "GitHub token",
+    re: /(?<![A-Za-z0-9_])(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})(?![A-Za-z0-9_])/,
+  },
+  {
+    label: "Slack token",
+    re: /(?<![A-Za-z0-9_-])xox[baprs]-(?:\d{6,}-[A-Za-z0-9-]{6,}|[A-Za-z0-9-]{24,})(?![A-Za-z0-9_-])/,
+  },
+  {
+    label: "AWS access key ID",
+    re: /(?<![A-Za-z0-9])AKIA[0-9A-Z]{16}(?![A-Za-z0-9])/,
+  },
+  {
+    label: "Google API key",
+    re: /(?<![A-Za-z0-9_-])AIza[0-9A-Za-z_-]{20,}(?![A-Za-z0-9_-])/,
+  },
+  {
+    label: "Bearer token",
+    re: /\bBearer\s+[A-Za-z0-9._-]{20,}(?![A-Za-z0-9._-])/,
+  },
+  {
+    label: "PEM private key",
+    re: /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----/,
+  },
+  {
+    label: "embedded URL credentials",
+    re: /\b[a-z][a-z0-9+.-]*:\/\/[^/\s:@]+:[^/\s@]+@[^\s/]+/i,
+  },
+];
+
+const EMAIL_RE = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})(?![A-Za-z0-9-]|\.[A-Za-z0-9-])/g;
+
+const ALLOWED_SVG_ELEMENTS = new Set([
+  "svg",
+  "title",
+  "desc",
+  "g",
+  "path",
+  "circle",
+  "ellipse",
+  "rect",
+  "line",
+  "polyline",
+  "polygon",
+  "defs",
+  "lineargradient",
+  "radialgradient",
+  "stop",
+  "clippath",
+  "mask",
+  "use",
+]);
+
+const LOCAL_FRAGMENT_RE = /^#[A-Za-z_][A-Za-z0-9_.-]*$/;
+
+function isAllowedPlaceholderEmailDomain(domain) {
+  const lower = domain.toLowerCase();
+  if (PLACEHOLDER_EMAIL_DOMAINS.has(lower)) return true;
+  for (const allowed of PLACEHOLDER_EMAIL_DOMAINS) {
+    if (lower.endsWith(`.${allowed}`)) return true;
+  }
+  return false;
+}
+
+export function assertNoSecretsOrPii(value, context) {
+  if (typeof value === "string") {
+    for (const { label, re } of SECRET_PATTERNS) {
+      if (re.test(value)) {
+        throw new Error(`${context}: potential secret detected (${label})`);
+      }
+    }
+    for (const match of value.matchAll(EMAIL_RE)) {
+      const domain = match[1];
+      if (!isAllowedPlaceholderEmailDomain(domain)) {
+        throw new Error(`${context}: personal email address is forbidden (use placeholder domains like example.com if needed)`);
+      }
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      assertNoSecretsOrPii(value[i], `${context}[${i}]`);
+    }
+    return;
+  }
+  if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) {
+      assertNoSecretsOrPii(v, `${context}.${k}`);
+    }
+  }
+}
+
+export function assertSafeSvgContent(svgContent, context) {
+  if (typeof svgContent !== "string" || svgContent.trim().length === 0) {
+    throw new Error(`${context}: SVG must be a non-empty string`);
+  }
+  const byteLength = Buffer.byteLength(svgContent, "utf8");
+  if (byteLength > MAX_SVG_BYTES) {
+    throw new Error(`${context}: SVG exceeds ${MAX_SVG_BYTES} byte limit (${byteLength} bytes)`);
+  }
+  if (svgContent.includes("\0")) {
+    throw new Error(`${context}: SVG must not contain null bytes`);
+  }
+  const trimmed = svgContent.trim();
+  if (!/^<svg\b/i.test(trimmed) || !/<\/svg>$/i.test(trimmed)) {
+    throw new Error(`${context}: SVG must start with <svg> and end with </svg>`);
+  }
+  if (!/\bviewBox\s*=\s*["'][^"']+["']/i.test(trimmed)) {
+    throw new Error(`${context}: SVG must declare a viewBox attribute`);
+  }
+  if (/<!(?:DOCTYPE|ENTITY)\b|<!\[CDATA\[|<\?/i.test(trimmed)) {
+    throw new Error(`${context}: processing instructions, CDATA, DOCTYPE, and ENTITY declarations are forbidden in SVG`);
+  }
+  if (/&#(?:x[0-9a-f]+|\d+);/i.test(trimmed)) {
+    throw new Error(`${context}: numeric XML character references are forbidden in SVG`);
+  }
+  // Strip XML comments before inspecting tags/attributes.
+  const withoutComments = trimmed.replace(/<!--[\s\S]*?-->/g, "");
+  for (const match of withoutComments.matchAll(/<\s*\/?\s*([A-Za-z][A-Za-z0-9:_-]*)\b/g)) {
+    const tag = match[1].toLowerCase();
+    if (!ALLOWED_SVG_ELEMENTS.has(tag)) {
+      throw new Error(`${context}: unsupported or unsafe SVG element <${match[1]}> is forbidden`);
+    }
+  }
+  if (/(?:^|[\s<])on[a-z]+\s*=/i.test(withoutComments)) {
+    throw new Error(`${context}: inline on* event handler attributes are forbidden in SVG`);
+  }
+  if (/(?:^|[\s<])style\s*=/i.test(withoutComments)) {
+    throw new Error(`${context}: inline style attributes are forbidden in SVG (use presentation attributes)`);
+  }
+  if (withoutComments.includes("\\") || withoutComments.includes("/*")) {
+    throw new Error(`${context}: CSS escapes and CSS comments are forbidden in SVG`);
+  }
+  if (/\b(?:javascript|vbscript|data)\s*:/i.test(withoutComments)) {
+    throw new Error(`${context}: javascript:, vbscript:, and data: URIs are forbidden in SVG`);
+  }
+  // Allow href / xlink:href only for local fragment IDs (#id).
+  for (const match of withoutComments.matchAll(/\b(?:xlink:)?href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
+    const target = (match[1] ?? match[2] ?? match[3] ?? "").trim();
+    if (!LOCAL_FRAGMENT_RE.test(target)) {
+      throw new Error(`${context}: external or non-fragment href "${target}" is forbidden in SVG`);
+    }
+  }
+  // Allow CSS/SVG url(...) only for local fragment IDs (url(#id)).
+  for (const match of withoutComments.matchAll(/\burl\s*\(\s*(?:["'])?([^"')]+?)(?:["'])?\s*\)/gi)) {
+    const target = match[1].trim();
+    if (!LOCAL_FRAGMENT_RE.test(target)) {
+      throw new Error(`${context}: external or non-fragment url(${target}) is forbidden in SVG`);
+    }
+  }
+  // Allow only the standard W3C SVG namespace declaration; reject any other http(s):// reference.
+  const withoutStdXmlns = withoutComments.replace(/\bxmlns\s*=\s*(["'])http:\/\/www\.w3\.org\/2000\/svg\1/gi, "");
+  if (/https?:\/\//i.test(withoutStdXmlns)) {
+    throw new Error(`${context}: external http(s):// references are forbidden inside SVG`);
+  }
+}
+
+export function isPrivateOrMetadataHost(hostname) {
+  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, "");
   if (!host) return true;
   if (
     host === "localhost" ||
     host.endsWith(".localhost") ||
     host.endsWith(".local") ||
     host.endsWith(".internal") ||
+    host === "home.arpa" ||
+    host.endsWith(".home.arpa") ||
     host === "metadata" ||
     host === "metadata.google.internal"
   ) {
@@ -86,6 +261,7 @@ function isPrivateOrMetadataHost(hostname) {
     if (a === 169 && b === 254) return true; // link-local / cloud metadata (169.254.169.254)
     if (a === 172 && b >= 16 && b <= 31) return true;
     if (a === 192 && b === 168) return true;
+    if (a === 198 && (b === 18 || b === 19)) return true; // benchmarking
     if (a >= 224) return true; // multicast / reserved
     return false;
   }
@@ -107,6 +283,7 @@ function isPrivateOrMetadataHost(hostname) {
       }
     }
     if (/^(?:fc|fd|fe[89ab])[0-9a-f]{0,2}:/i.test(normalized)) return true;
+    if (/^(?:64:ff9b:|100::)/i.test(normalized)) return true;
     return false;
   }
 
@@ -115,7 +292,7 @@ function isPrivateOrMetadataHost(hostname) {
   return false;
 }
 
-function assertSafeHttpsUrl(value, context) {
+export function assertSafeHttpsUrl(value, context) {
   if (typeof value !== "string" || value.length === 0 || value.length > 2048 || /[\s\x00-\x1f]/.test(value)) {
     throw new Error(`${context}: must be a clean HTTPS URL without whitespace or control characters`);
   }
@@ -166,10 +343,28 @@ function assertVariableList(list, context) {
   }
 }
 
-function validateConnector(data, filename) {
+function attachDerivedIconUrl(data, derivedIconUrl) {
+  const result = {};
+  let inserted = false;
+  for (const [k, v] of Object.entries(data)) {
+    result[k] = v;
+    if (k === "icon") {
+      result.iconUrl = derivedIconUrl;
+      inserted = true;
+    }
+  }
+  if (!inserted) result.iconUrl = derivedIconUrl;
+  return result;
+}
+
+export function validateConnector(data, filename, options = {}) {
+  const { root = ROOT, verifyLocalIcon = true } = options;
   const ctx = `connectors/${filename}`;
   if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error(`${ctx}: must be a JSON object`);
-  const expectedId = filename.replace(/\.json$/, "");
+  if (typeof filename !== "string" || !filename.endsWith(".json")) {
+    throw new Error(`${ctx}: filename must end with ".json"`);
+  }
+  const expectedId = filename.slice(0, -".json".length);
   if (data.schemaVersion !== "threebot-connector-v1") throw new Error(`${ctx}: schemaVersion must be "threebot-connector-v1"`);
   if (typeof data.id !== "string" || !CONNECTOR_ID_RE.test(data.id) || RESERVED_SERVER_NAMES.has(data.id)) {
     throw new Error(`${ctx}: invalid connector id "${data.id}"`);
@@ -183,6 +378,41 @@ function validateConnector(data, filename) {
   if (typeof data.vendor !== "string" || data.vendor.trim().length < 1 || data.vendor.length > 80) throw new Error(`${ctx}: invalid vendor`);
   assertSafeHttpsUrl(data.homepage, `${ctx}.homepage`);
   assertSafeHttpsUrl(data.docsUrl, `${ctx}.docsUrl`);
+
+  let normalizedData = data;
+  if (data.icon !== undefined) {
+    if (typeof data.icon !== "string" || !REPO_ICON_PATH_RE.test(data.icon)) {
+      throw new Error(`${ctx}.icon: must be a repo-local SVG path matching "v1/icons/<id>.svg"`);
+    }
+    if (verifyLocalIcon) {
+      const iconsDir = path.resolve(root, "v1", "icons");
+      const iconPath = path.resolve(root, data.icon);
+      if (!iconPath.startsWith(`${iconsDir}${path.sep}`)) {
+        throw new Error(`${ctx}.icon: path escapes v1/icons/`);
+      }
+      let svgContent;
+      try {
+        svgContent = readFileSync(iconPath, "utf8");
+      } catch {
+        throw new Error(`${ctx}.icon: referenced SVG file "${data.icon}" does not exist`);
+      }
+      assertSafeSvgContent(svgContent, `${ctx}.icon (${data.icon})`);
+    }
+    const derivedIconUrl = `${REPO_RAW_BASE}${data.icon}`;
+    if (data.iconUrl !== undefined) {
+      assertSafeHttpsUrl(data.iconUrl, `${ctx}.iconUrl`);
+      if (data.iconUrl !== derivedIconUrl) {
+        throw new Error(`${ctx}.iconUrl: must match derived repo URL "${derivedIconUrl}" when icon is "${data.icon}"`);
+      }
+    } else {
+      normalizedData = attachDerivedIconUrl(data, derivedIconUrl);
+    }
+  } else if (data.iconUrl !== undefined) {
+    assertSafeHttpsUrl(data.iconUrl, `${ctx}.iconUrl`);
+  }
+
+  if (data.avatarUrl !== undefined) assertSafeHttpsUrl(data.avatarUrl, `${ctx}.avatarUrl`);
+
   if (!Array.isArray(data.tags) || data.tags.length < 1 || data.tags.length > 10 || new Set(data.tags).size !== data.tags.length) {
     throw new Error(`${ctx}: tags must be 1..10 unique slugs`);
   }
@@ -229,13 +459,17 @@ function validateConnector(data, filename) {
     throw new Error(`${ctx}: invalid trustTier "${data.trustTier}"`);
   }
 
-  return data;
+  assertNoSecretsOrPii(normalizedData, ctx);
+  return normalizedData;
 }
 
-function validateTemplate(data, filename, connectorIds) {
+export function validateTemplate(data, filename, connectorIds) {
   const ctx = `templates/${filename}`;
   if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error(`${ctx}: must be a JSON object`);
-  const expectedId = filename.replace(/\.json$/, "");
+  if (typeof filename !== "string" || !filename.endsWith(".json")) {
+    throw new Error(`${ctx}: filename must end with ".json"`);
+  }
+  const expectedId = filename.slice(0, -".json".length);
   if (data.schemaVersion !== "threebot-template-v2") throw new Error(`${ctx}: schemaVersion must be "threebot-template-v2"`);
   if (typeof data.id !== "string" || !TEMPLATE_ID_RE.test(data.id)) throw new Error(`${ctx}: invalid template id "${data.id}"`);
   if (data.id !== expectedId) throw new Error(`${ctx}: id "${data.id}" must match filename "${expectedId}"`);
@@ -261,6 +495,10 @@ function validateTemplate(data, filename, connectorIds) {
   if (av.material !== undefined && !MATERIALS.has(av.material)) {
     throw new Error(`${ctx}: invalid avatar.material "${av.material}"`);
   }
+  if (av.url !== undefined) assertSafeHttpsUrl(av.url, `${ctx}.avatar.url`);
+  if (av.iconUrl !== undefined) assertSafeHttpsUrl(av.iconUrl, `${ctx}.avatar.iconUrl`);
+  if (data.avatarUrl !== undefined) assertSafeHttpsUrl(data.avatarUrl, `${ctx}.avatarUrl`);
+  if (data.iconUrl !== undefined) assertSafeHttpsUrl(data.iconUrl, `${ctx}.iconUrl`);
 
   // Instructions
   const inst = data.instructions;
@@ -340,6 +578,7 @@ function validateTemplate(data, filename, connectorIds) {
     }
   }
 
+  assertNoSecretsOrPii(data, ctx);
   return data;
 }
 
@@ -359,18 +598,33 @@ async function readJsonDir(dir) {
   return items;
 }
 
-async function main() {
-  const checkMode = process.argv.includes("--check");
-  const connectorEntries = await readJsonDir(CONNECTORS_DIR);
-  const connectors = connectorEntries.map(({ file, data }) => validateConnector(data, file));
+export function buildCatalog(connectorEntries, templateEntries, options = {}) {
+  const seenConnectorIds = new Set();
+  const connectors = connectorEntries.map(({ file, data }) => {
+    const validated = validateConnector(data, file, options);
+    if (seenConnectorIds.has(validated.id)) {
+      throw new Error(`connectors/${file}: duplicate connector id "${validated.id}"`);
+    }
+    seenConnectorIds.add(validated.id);
+    return validated;
+  });
   connectors.sort((a, b) => {
     if (a.trustTier !== b.trustTier) return a.trustTier === "official-http-oauth" ? -1 : 1;
     return a.id.localeCompare(b.id);
   });
 
-  const connectorIds = new Set(connectors.map((c) => c.id));
-  const templateEntries = await readJsonDir(TEMPLATES_DIR);
-  const templates = templateEntries.map(({ file, data }) => validateTemplate(data, file, connectorIds));
+  const seenTemplateIds = new Set();
+  const templates = templateEntries.map(({ file, data }) => {
+    const validated = validateTemplate(data, file, seenConnectorIds);
+    if (seenTemplateIds.has(validated.id)) {
+      throw new Error(`templates/${file}: duplicate template id "${validated.id}"`);
+    }
+    if (seenConnectorIds.has(validated.id)) {
+      throw new Error(`templates/${file}: template id "${validated.id}" collides with an existing connector id`);
+    }
+    seenTemplateIds.add(validated.id);
+    return validated;
+  });
   templates.sort((a, b) => {
     const catDiff = TEMPLATE_CATEGORIES.indexOf(a.category) - TEMPLATE_CATEGORIES.indexOf(b.category);
     return catDiff !== 0 ? catDiff : a.id.localeCompare(b.id);
@@ -379,7 +633,7 @@ async function main() {
   const officialConnectors = connectors.filter((c) => c.trustTier === "official-http-oauth").length;
   const communityConnectors = connectors.filter((c) => c.trustTier === "community-stdio").length;
 
-  const index = {
+  return {
     schemaVersion: "threebot-catalog-v1",
     catalogRepo: "swk-tools/threebot-catalog",
     counts: {
@@ -395,13 +649,23 @@ async function main() {
     connectors,
     templates,
   };
+}
 
+export async function runBuild({ root = ROOT, checkMode = false, silent = false } = {}) {
+  const connectorsDir = path.join(root, "connectors");
+  const templatesDir = path.join(root, "templates");
+  const indexFile = path.join(root, "v1", "index.json");
+
+  const connectorEntries = await readJsonDir(connectorsDir);
+  const templateEntries = await readJsonDir(templatesDir);
+  const index = buildCatalog(connectorEntries, templateEntries, { root });
+  const { connectors, templates, counts } = index;
   const serialized = `${JSON.stringify(index, null, 2)}\n`;
 
   if (checkMode) {
     let existing = "";
     try {
-      existing = await readFile(INDEX_FILE, "utf8");
+      existing = await readFile(indexFile, "utf8");
     } catch {
       throw new Error("v1/index.json is missing. Run `node scripts/build-index.mjs` and commit the result.");
     }
@@ -409,16 +673,27 @@ async function main() {
     if (norm(existing) !== norm(serialized)) {
       throw new Error("v1/index.json is out of date. Run `node scripts/build-index.mjs` and commit the updated file.");
     }
-    console.log(`OK: Validated ${connectors.length} connectors (${officialConnectors} official, ${communityConnectors} community) and ${templates.length} templates. v1/index.json is up-to-date.`);
-    return;
+    if (!silent) {
+      console.log(`OK: Validated ${connectors.length} connectors (${counts.officialConnectors} official, ${counts.communityConnectors} community) and ${templates.length} templates. v1/index.json is up-to-date.`);
+    }
+    return index;
   }
 
-  await mkdir(path.dirname(INDEX_FILE), { recursive: true });
-  await writeFile(INDEX_FILE, serialized, "utf8");
-  console.log(`Built v1/index.json: ${connectors.length} connectors (${officialConnectors} official, ${communityConnectors} community), ${templates.length} templates.`);
+  await mkdir(path.dirname(indexFile), { recursive: true });
+  await writeFile(indexFile, serialized, "utf8");
+  if (!silent) {
+    console.log(`Built v1/index.json: ${connectors.length} connectors (${counts.officialConnectors} official, ${counts.communityConnectors} community), ${templates.length} templates.`);
+  }
+  return index;
 }
 
-main().catch((err) => {
-  console.error(`Catalog build failed: ${err.message}`);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] !== undefined &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  runBuild({ checkMode: process.argv.includes("--check") }).catch((err) => {
+    console.error(`Catalog build failed: ${err.message}`);
+    process.exit(1);
+  });
+}

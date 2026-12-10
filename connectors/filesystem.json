@@ -10,6 +10,8 @@
   "vendor": "Model Context Protocol Community",
   "homepage": "https://modelcontextprotocol.io",
   "docsUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+  "icon": "v1/icons/filesystem.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/filesystem.svg",
   "tags": ["files", "local", "workspace", "stdio"],
   "command": "npx",
   "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"],

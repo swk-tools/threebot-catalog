@@ -10,6 +10,8 @@
   "vendor": "Stripe",
   "homepage": "https://stripe.com",
   "docsUrl": "https://docs.stripe.com/mcp",
+  "icon": "v1/icons/stripe.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/stripe.svg",
   "tags": ["billing", "payments", "mrr", "invoices"],
   "url": "https://mcp.stripe.com",
   "auth": {

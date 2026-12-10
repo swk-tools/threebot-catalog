@@ -76,6 +76,15 @@
       "format": "uri",
       "pattern": "^https://"
     },
+    "icon": {
+      "type": "string",
+      "pattern": "^v1/icons/[a-z][a-z0-9_-]{0,47}\\.svg$"
+    },
+    "iconUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
     "tags": {
       "type": "array",
       "minItems": 1,

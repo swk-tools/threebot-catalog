@@ -1,0 +1,143 @@
+name: Submit MCP Connector
+description: Propose a new MCP Connector (threebot-connector-v1) for the Threebot Catalog.
+title: "[Connector] "
+labels:
+  - submission
+  - connector
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a new MCP Connector (`threebot-connector-v1`) to the Threebot Curated Catalog.
+        You can also build and validate your JSON interactively at [threebot.dev/catalog/](https://threebot.dev/catalog/).
+
+  - type: input
+    id: id
+    attributes:
+      label: Connector Slug (`id`)
+      description: Lowercase identifier matching `^[a-z][a-z0-9_-]{0,47}$` (used as `connectors/<id>.json`).
+      placeholder: e.g. linear
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Display Name
+      description: Human-readable connector name (1–80 characters).
+      placeholder: e.g. Linear
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Primary catalog category matching `scripts/build-index.mjs`.
+      options:
+        - Development
+        - Knowledge
+        - Finance
+        - Design
+        - Infrastructure
+        - Data
+        - Local & Files
+        - Browser & Automation
+        - Communication
+    validations:
+      required: true
+
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport
+      description: "`http` for official remote HTTPS endpoints (`official-http-oauth`), or `stdio` for local process runners (`community-stdio`)."
+      options:
+        - http
+        - stdio
+    validations:
+      required: true
+
+  - type: input
+    id: url_or_command
+    attributes:
+      label: Endpoint URL or Stdio Command
+      description: Public `https://` MCP endpoint URL (for `http`), or command + args (for `stdio`, e.g. `npx -y @org/mcp-server`).
+      placeholder: https://mcp.example.com/mcp
+    validations:
+      required: true
+
+  - type: input
+    id: homepage
+    attributes:
+      label: Vendor Homepage URL
+      description: Public `https://` homepage for the vendor or project.
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: input
+    id: docs_url
+    attributes:
+      label: Documentation URL
+      description: Public `https://` URL for the MCP connector setup documentation.
+      placeholder: https://docs.example.com/mcp
+    validations:
+      required: true
+
+  - type: input
+    id: icon_url
+    attributes:
+      label: Brand Icon URL or Repo SVG (Optional)
+      description: Public `https://` SVG/image URL or repo-local path (`v1/icons/<id>.svg`, < 8 KB, dark-mode legible, no scripts/external URLs).
+      placeholder: https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/linear.svg
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Concise summary of what this connector enables (10–300 characters).
+      placeholder: Manage issues, projects, and cycles through the official MCP server.
+    validations:
+      required: true
+
+  - type: textarea
+    id: json
+    attributes:
+      label: Full Connector JSON (`threebot-connector-v1`)
+      description: Complete JSON document conforming to `schemas/connector.schema.json`.
+      render: json
+      placeholder: |
+        {
+          "schemaVersion": "threebot-connector-v1",
+          "id": "my-connector",
+          "name": "My Connector",
+          "description": "Short summary of what this MCP connector does.",
+          "category": "Development",
+          "trustTier": "official-http-oauth",
+          "transport": "http",
+          "requiresReview": false,
+          "vendor": "Vendor Name",
+          "homepage": "https://example.com",
+          "docsUrl": "https://docs.example.com/mcp",
+          "tags": ["dev"],
+          "url": "https://mcp.example.com/mcp",
+          "auth": { "type": "oauth" }
+        }
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: security_checklist
+    attributes:
+      label: Security & Zero-Secrets Confirmation
+      description: Every catalog entry is public and audited by CI.
+      options:
+        - label: This submission contains zero API keys, OAuth secrets, bearer tokens, embedded URL credentials, or personal email/PII.
+          required: true
+        - label: All URLs use `https://` and point to public (non-localhost, non-private, non-metadata) hosts.
+          required: true
+        - label: If `transport` is `stdio`, `command` is an allowed runner (`npx`, `uvx`, `node`, `python`, `python3`, `deno`, `bunx`, `docker`) with no shell wrappers/metacharacters and accurate `securityNotes`.
+          required: true

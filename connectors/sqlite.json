@@ -10,6 +10,8 @@
   "vendor": "Model Context Protocol Community",
   "homepage": "https://modelcontextprotocol.io",
   "docsUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite",
+  "icon": "v1/icons/sqlite.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/sqlite.svg",
   "tags": ["sqlite", "sql", "local", "database"],
   "command": "uvx",
   "args": ["mcp-server-sqlite", "--db-path", "/path/to/database.db"],

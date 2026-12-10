@@ -10,6 +10,8 @@
   "vendor": "Microsoft Playwright",
   "homepage": "https://playwright.dev",
   "docsUrl": "https://github.com/microsoft/playwright-mcp",
+  "icon": "v1/icons/playwright.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/playwright.svg",
   "tags": ["browser", "automation", "testing", "qa"],
   "command": "npx",
   "args": ["-y", "@playwright/mcp@latest"],

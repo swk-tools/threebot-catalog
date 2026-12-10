@@ -10,6 +10,8 @@
   "vendor": "Vercel",
   "homepage": "https://vercel.com",
   "docsUrl": "https://vercel.com/docs/mcp/vercel-mcp",
+  "icon": "v1/icons/vercel.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/vercel.svg",
   "tags": ["deployments", "hosting", "logs", "preview"],
   "url": "https://mcp.vercel.com",
   "auth": {

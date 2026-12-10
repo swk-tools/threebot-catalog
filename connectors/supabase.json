@@ -10,6 +10,8 @@
   "vendor": "Supabase",
   "homepage": "https://supabase.com",
   "docsUrl": "https://supabase.com/docs/guides/getting-started/mcp",
+  "icon": "v1/icons/supabase.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/supabase.svg",
   "tags": ["postgres", "database", "auth", "storage"],
   "url": "https://mcp.supabase.com/mcp",
   "auth": {

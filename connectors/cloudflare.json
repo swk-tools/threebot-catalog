@@ -10,6 +10,8 @@
   "vendor": "Cloudflare",
   "homepage": "https://www.cloudflare.com",
   "docsUrl": "https://developers.cloudflare.com/agents/model-context-protocol/",
+  "icon": "v1/icons/cloudflare.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/cloudflare.svg",
   "tags": ["edge", "workers", "dns", "docs"],
   "url": "https://docs.mcp.cloudflare.com/mcp",
   "auth": {
