@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 25,
-    "officialConnectors": 18,
+    "connectors": 26,
+    "officialConnectors": 19,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -246,6 +246,30 @@
       "auth": {
         "type": "oauth",
         "note": "Sign in with your GitHub account via OAuth."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "improvado",
+      "name": "Improvado",
+      "description": "Query connected marketing, advertising, analytics and CRM data in your Improvado workspace through the hosted MCP server.",
+      "category": "Data",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Improvado",
+      "homepage": "https://improvado.io/mcp",
+      "docsUrl": "https://improvado.io/docs-section-topic/improvado-mcp",
+      "tags": [
+        "marketing",
+        "analytics",
+        "reporting"
+      ],
+      "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/",
+      "auth": {
+        "type": "oauth",
+        "clientRegistration": "dynamic",
+        "note": "Sign in with an Improvado account using the mcp:customer scope; access depends on your workspace and permissions."
       }
     },
     {
