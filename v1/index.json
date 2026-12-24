@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 26,
-    "officialConnectors": 19,
+    "connectors": 27,
+    "officialConnectors": 20,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -296,6 +296,32 @@
       "auth": {
         "type": "oauth",
         "note": "Authorize with your Linear workspace account."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "magic-hour",
+      "name": "Magic Hour",
+      "description": "Generate and edit video, images, and audio, including image-to-video, face swap, lip sync, and voice, through Magic Hour's official MCP server.",
+      "category": "Design",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Magic Hour",
+      "homepage": "https://magichour.ai/mcp",
+      "docsUrl": "https://docs.magichour.ai/integration/model-context-protocol",
+      "icon": "v1/icons/magic-hour.svg",
+      "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/magic-hour.svg",
+      "tags": [
+        "video",
+        "images",
+        "audio",
+        "media"
+      ],
+      "url": "https://mcp.magichour.ai/",
+      "auth": {
+        "type": "oauth",
+        "note": "Sign in with your Magic Hour account. Generations use your Magic Hour credits."
       }
     },
     {
