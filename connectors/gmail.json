@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "gmail",
+  "name": "Gmail",
+  "description": "Search and read mail, write drafts, and label, archive or trash messages through Google's own MCP server. This endpoint has no send tool.",
+  "category": "Communication",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Google",
+  "homepage": "https://mail.google.com",
+  "docsUrl": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+  "icon": "v1/icons/gmail.svg",
+  "tags": ["gmail", "email", "inbox", "google"],
+  "url": "https://gmailmcp.googleapis.com/mcp/v1self",
+  "auth": {
+    "type": "oauth",
+    "clientRegistration": "manual",
+    "clientSecretRequired": true,
+    "setupUrl": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+    "note": "Claude and Codex Bots only. Create an OAuth client in your own Google Cloud project, then enter its Client ID and Secret. While the project is in Testing mode, Google asks you to sign in again every 7 days."
+  }
+}
