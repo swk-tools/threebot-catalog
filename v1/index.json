@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 26,
-    "officialConnectors": 19,
+    "connectors": 27,
+    "officialConnectors": 20,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -193,6 +193,32 @@
       "auth": {
         "type": "oauth",
         "note": "Connect via Cloudflare's hosted remote MCP endpoint."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "depot",
+      "name": "Depot",
+      "description": "Investigate failed CI runs and container builds, compare usage, and search the docs through Depot's hosted MCP server.",
+      "category": "Infrastructure",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Depot",
+      "homepage": "https://depot.dev",
+      "docsUrl": "https://depot.dev/docs/mcp",
+      "icon": "v1/icons/depot.svg",
+      "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/depot.svg",
+      "tags": [
+        "ci",
+        "container-builds",
+        "build-logs",
+        "usage"
+      ],
+      "url": "https://mcp.depot.dev/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Sign in to Depot in the browser and pick the organization to connect."
       }
     },
     {
