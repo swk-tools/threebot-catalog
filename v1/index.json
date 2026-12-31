@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 26,
-    "officialConnectors": 19,
+    "connectors": 27,
+    "officialConnectors": 20,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -270,6 +270,30 @@
         "type": "oauth",
         "clientRegistration": "dynamic",
         "note": "Sign in with an Improvado account using the mcp:customer scope; access depends on your workspace and permissions."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "leadsets",
+      "name": "Leadsets",
+      "description": "Search and enrich B2B people and companies and verify work emails through the hosted Leadsets MCP server.",
+      "category": "Data",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Leadsets",
+      "homepage": "https://www.leadsets.ai",
+      "docsUrl": "https://www.leadsets.ai/docs/mcp",
+      "tags": [
+        "sales",
+        "b2b",
+        "enrichment"
+      ],
+      "url": "https://mcp.leadsets.ai",
+      "auth": {
+        "type": "oauth",
+        "clientRegistration": "dynamic",
+        "note": "Sign in on the Leadsets page by pasting your Leadsets API key and clicking Allow."
       }
     },
     {
