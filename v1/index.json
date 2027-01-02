@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 31,
-    "officialConnectors": 24,
+    "connectors": 32,
+    "officialConnectors": 25,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -54,6 +54,30 @@
       "auth": {
         "type": "oauth",
         "note": "Sign in to Airtable and choose which bases, workspaces, and interfaces to grant; permissions can be changed later."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "altworthy",
+      "name": "Altworthy",
+      "description": "Find alternatives to Big Tech apps. Compare up to four products on ownership, price and licensing, then check the dated sources.",
+      "category": "Knowledge",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Scheduled B.V.",
+      "homepage": "https://altworthy.com",
+      "docsUrl": "https://altworthy.com/agents",
+      "tags": [
+        "software",
+        "research",
+        "alternatives",
+        "ownership"
+      ],
+      "url": "https://altworthy.com/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Ten lookup tools work without signing in. Sign in to submit a product, propose a correction or check a submission."
       }
     },
     {
