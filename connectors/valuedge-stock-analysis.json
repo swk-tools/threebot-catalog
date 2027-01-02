@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "valuedge-stock-analysis",
+  "name": "Stock Analysis by ValuEdge",
+  "description": "Research public companies with ValuEdge's fair-value estimates, fundamentals, daily technical indicators and comparisons. It can't trade or change a portfolio. It can send feedback about its tools to ValuEdge.",
+  "category": "Finance",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "ValuEdge",
+  "homepage": "https://valuedge.app",
+  "docsUrl": "https://valuedge.app/developers",
+  "tags": ["stock-analysis", "valuation", "equities", "fundamentals", "investing"],
+  "url": "https://valuedge.app/mcp/stock-analysis",
+  "auth": {
+    "type": "oauth",
+    "clientRegistration": "dynamic",
+    "note": "Looking up a ticker needs no account. Everything else needs a ValuEdge sign-in and uses your plan's allowance."
+  }
+}
