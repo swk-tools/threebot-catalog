@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 26,
-    "officialConnectors": 19,
+    "connectors": 33,
+    "officialConnectors": 26,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -54,6 +54,53 @@
       "auth": {
         "type": "oauth",
         "note": "Sign in to Airtable and choose which bases, workspaces, and interfaces to grant; permissions can be changed later."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "altworthy",
+      "name": "Altworthy",
+      "description": "Find alternatives to Big Tech apps. Compare up to four products on ownership, price and licensing, then check the dated sources. Answers can start with paid placements, which are labelled.",
+      "category": "Knowledge",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Scheduled B.V.",
+      "homepage": "https://altworthy.com",
+      "docsUrl": "https://altworthy.com/agents",
+      "tags": [
+        "software",
+        "research",
+        "alternatives",
+        "ownership"
+      ],
+      "url": "https://altworthy.com/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Ten lookup tools work without signing in. Sign in to submit a product, propose a correction or check a submission."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "apimaster",
+      "name": "APIMaster MCP",
+      "description": "Generate images and videos, retrieve jobs by task ID, and run SEO data queries. Generation and data queries use your APIMaster balance.",
+      "category": "Design",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "APIMaster",
+      "homepage": "https://apimaster.ai",
+      "docsUrl": "https://apimaster.ai/mcp/setup",
+      "tags": [
+        "design",
+        "images",
+        "video"
+      ],
+      "url": "https://apimaster.ai/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Authorize the connection with your APIMaster account. Generation and data queries use your APIMaster balance."
       }
     },
     {
@@ -197,6 +244,32 @@
     },
     {
       "schemaVersion": "threebot-connector-v1",
+      "id": "depot",
+      "name": "Depot",
+      "description": "Investigate failed CI runs and container builds, retry failed jobs, compare usage, and search the docs through Depot's hosted MCP server.",
+      "category": "Infrastructure",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Depot",
+      "homepage": "https://depot.dev",
+      "docsUrl": "https://depot.dev/docs/mcp",
+      "icon": "v1/icons/depot.svg",
+      "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/depot.svg",
+      "tags": [
+        "ci",
+        "container-builds",
+        "build-logs",
+        "usage"
+      ],
+      "url": "https://mcp.depot.dev/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Sign in to Depot in the browser and pick the organization to connect."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
       "id": "figma",
       "name": "Figma",
       "description": "Inspect design frames, extract tokens and component specs, and compare shipped UI against Figma files using Figma's official MCP server.",
@@ -274,6 +347,30 @@
     },
     {
       "schemaVersion": "threebot-connector-v1",
+      "id": "leadsets",
+      "name": "Leadsets",
+      "description": "Search and enrich B2B people and companies and verify work emails through the hosted Leadsets MCP server.",
+      "category": "Data",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Leadsets",
+      "homepage": "https://www.leadsets.ai",
+      "docsUrl": "https://www.leadsets.ai/docs/mcp",
+      "tags": [
+        "sales",
+        "b2b",
+        "enrichment"
+      ],
+      "url": "https://mcp.leadsets.ai",
+      "auth": {
+        "type": "oauth",
+        "clientRegistration": "dynamic",
+        "note": "Sign in on the Leadsets page by pasting your Leadsets API key and clicking Allow. Lookups and email checks use your Leadsets plan's record allowance."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
       "id": "linear",
       "name": "Linear",
       "description": "Triage issues, inspect project milestones, read cycle progress, and draft status updates via Linear's official OAuth MCP server.",
@@ -296,6 +393,58 @@
       "auth": {
         "type": "oauth",
         "note": "Authorize with your Linear workspace account."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "magic-hour",
+      "name": "Magic Hour",
+      "description": "Generate and edit video, images, and audio, including image-to-video, face swap, lip sync, and voice, through Magic Hour's official MCP server.",
+      "category": "Design",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Magic Hour",
+      "homepage": "https://magichour.ai/mcp",
+      "docsUrl": "https://docs.magichour.ai/integration/model-context-protocol",
+      "icon": "v1/icons/magic-hour.svg",
+      "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/magic-hour.svg",
+      "tags": [
+        "video",
+        "images",
+        "audio",
+        "media"
+      ],
+      "url": "https://mcp.magichour.ai/",
+      "auth": {
+        "type": "oauth",
+        "note": "Sign in with your Magic Hour account. Generations use your Magic Hour credits, and your assistant can permanently delete projects."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "martllm",
+      "name": "MartLLM",
+      "description": "Make videos, pictures, music and speech through MartLLM's hosted MCP server, with a free quote first. It can also build Facebook ad campaigns, post to a connected shop and call sites with keys you saved in MartLLM.",
+      "category": "Design",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "MartLLM",
+      "homepage": "https://martllm.com",
+      "docsUrl": "https://martllm.com/docs/mcp",
+      "tags": [
+        "video",
+        "images",
+        "music",
+        "speech",
+        "media"
+      ],
+      "url": "https://api.martllm.com/mcp/connect",
+      "auth": {
+        "type": "oauth",
+        "clientRegistration": "dynamic",
+        "note": "Sign in and press Allow; you can set a spending limit there. Generation uses your prepaid balance. Facebook campaigns are built paused, and it can turn ads on only if you allow that in MartLLM's settings."
       }
     },
     {
@@ -429,6 +578,28 @@
         "clientSecretRequired": true,
         "setupUrl": "https://api.slack.com/apps",
         "note": "Create or reuse an internal Slack app, enable its MCP server feature, add the localhost redirect URLs, then enter its Client ID and Client Secret."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "sofia",
+      "name": "Sofia",
+      "description": "Draft and schedule social posts for connected business accounts.",
+      "category": "Communication",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "BADJI DIGITAL SERVICES",
+      "homepage": "https://www.sofia-post.com/en",
+      "docsUrl": "https://docs.sofia-post.com/en/developers/mcp-clients",
+      "tags": [
+        "marketing",
+        "social-media"
+      ],
+      "url": "https://mcp.sofia-post.com",
+      "auth": {
+        "type": "oauth",
+        "note": "Review the permissions you grant in Sofia. They can allow your assistant to publish or delete posts."
       }
     },
     {

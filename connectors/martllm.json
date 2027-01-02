@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "martllm",
+  "name": "MartLLM",
+  "description": "Make videos, pictures, music and speech through MartLLM's hosted MCP server, with a free quote first. It can also build Facebook ad campaigns, post to a connected shop and call sites with keys you saved in MartLLM.",
+  "category": "Design",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "MartLLM",
+  "homepage": "https://martllm.com",
+  "docsUrl": "https://martllm.com/docs/mcp",
+  "tags": ["video", "images", "music", "speech", "media"],
+  "url": "https://api.martllm.com/mcp/connect",
+  "auth": {
+    "type": "oauth",
+    "clientRegistration": "dynamic",
+    "note": "Sign in and press Allow; you can set a spending limit there. Generation uses your prepaid balance. Facebook campaigns are built paused, and it can turn ads on only if you allow that in MartLLM's settings."
+  }
+}
