@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 27,
-    "officialConnectors": 20,
+    "connectors": 28,
+    "officialConnectors": 21,
     "communityConnectors": 7,
     "templates": 14
   },
