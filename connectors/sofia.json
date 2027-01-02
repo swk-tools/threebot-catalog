@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "sofia",
+  "name": "Sofia",
+  "description": "Draft and schedule social posts for connected business accounts.",
+  "category": "Communication",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "BADJI DIGITAL SERVICES",
+  "homepage": "https://www.sofia-post.com/en",
+  "docsUrl": "https://docs.sofia-post.com/en/developers/mcp-clients",
+  "tags": ["marketing", "social-media"],
+  "url": "https://mcp.sofia-post.com",
+  "auth": {
+    "type": "oauth",
+    "note": "Review the permissions you grant in Sofia. They can allow your assistant to publish or delete posts."
+  }
+}

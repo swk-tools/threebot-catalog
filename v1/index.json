@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 29,
-    "officialConnectors": 22,
+    "connectors": 30,
+    "officialConnectors": 23,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -504,6 +504,28 @@
         "clientSecretRequired": true,
         "setupUrl": "https://api.slack.com/apps",
         "note": "Create or reuse an internal Slack app, enable its MCP server feature, add the localhost redirect URLs, then enter its Client ID and Client Secret."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "sofia",
+      "name": "Sofia",
+      "description": "Draft and schedule social posts for connected business accounts.",
+      "category": "Communication",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "BADJI DIGITAL SERVICES",
+      "homepage": "https://www.sofia-post.com/en",
+      "docsUrl": "https://docs.sofia-post.com/en/developers/mcp-clients",
+      "tags": [
+        "marketing",
+        "social-media"
+      ],
+      "url": "https://mcp.sofia-post.com",
+      "auth": {
+        "type": "oauth",
+        "note": "Review the permissions you grant in Sofia. They can allow your assistant to publish or delete posts."
       }
     },
     {
