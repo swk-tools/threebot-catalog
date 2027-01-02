@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 32,
-    "officialConnectors": 25,
+    "connectors": 33,
+    "officialConnectors": 26,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -419,6 +419,32 @@
       "auth": {
         "type": "oauth",
         "note": "Sign in with your Magic Hour account. Generations use your Magic Hour credits."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "martllm",
+      "name": "MartLLM",
+      "description": "Make videos, pictures, music and speech from one MartLLM account through MartLLM's hosted MCP server: find a model and its price, get a free quote, then start the job and fetch the file.",
+      "category": "Design",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "MartLLM",
+      "homepage": "https://martllm.com",
+      "docsUrl": "https://martllm.com/docs/mcp",
+      "tags": [
+        "video",
+        "images",
+        "music",
+        "speech",
+        "media"
+      ],
+      "url": "https://api.martllm.com/mcp/connect",
+      "auth": {
+        "type": "oauth",
+        "clientRegistration": "dynamic",
+        "note": "Sign in with a MartLLM account and press Allow. What the connector makes is paid from that account's prepaid balance, under the same per-key spend limits as the API."
       }
     },
     {
