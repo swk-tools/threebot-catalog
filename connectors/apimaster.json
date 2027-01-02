@@ -10,11 +10,7 @@
   "vendor": "APIMaster",
   "homepage": "https://apimaster.ai",
   "docsUrl": "https://apimaster.ai/mcp/setup",
-  "tags": [
-    "design",
-    "images",
-    "video"
-  ],
+  "tags": ["design", "images", "video"],
   "url": "https://apimaster.ai/mcp",
   "auth": {
     "type": "oauth",

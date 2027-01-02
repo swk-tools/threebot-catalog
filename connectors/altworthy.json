@@ -10,12 +10,7 @@
   "vendor": "Scheduled B.V.",
   "homepage": "https://altworthy.com",
   "docsUrl": "https://altworthy.com/agents",
-  "tags": [
-    "software",
-    "research",
-    "alternatives",
-    "ownership"
-  ],
+  "tags": ["software", "research", "alternatives", "ownership"],
   "url": "https://altworthy.com/mcp",
   "auth": {
     "type": "oauth",

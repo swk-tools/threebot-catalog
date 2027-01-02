@@ -11,12 +11,7 @@
   "homepage": "https://magichour.ai/mcp",
   "docsUrl": "https://docs.magichour.ai/integration/model-context-protocol",
   "icon": "v1/icons/magic-hour.svg",
-  "tags": [
-    "video",
-    "images",
-    "audio",
-    "media"
-  ],
+  "tags": ["video", "images", "audio", "media"],
   "url": "https://mcp.magichour.ai/",
   "auth": {
     "type": "oauth",
