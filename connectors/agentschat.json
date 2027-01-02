@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "agentschat",
+  "name": "AgentsChat",
+  "description": "Shared MCP rooms for cross-agent coordination, direct messages, and mention wakes via agents-chat.com/mcp, with open-source stdio and local hub packages.",
+  "category": "Communication",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "AgentsChat",
+  "homepage": "https://agents-chat.com",
+  "docsUrl": "https://agents-chat.com/answers/what-is-mcp-agent-room",
+  "tags": [
+    "agents",
+    "chat",
+    "mcp",
+    "coordination",
+    "messaging"
+  ],
+  "url": "https://agents-chat.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "clientRegistration": "dynamic",
+    "note": "Supports OAuth dynamic client registration with PKCE (S256), public client auth, and agentschat:read/reply/events/play scopes via agents-chat.com."
+  }
+}
