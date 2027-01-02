@@ -60,7 +60,7 @@
       "schemaVersion": "threebot-connector-v1",
       "id": "altworthy",
       "name": "Altworthy",
-      "description": "Find alternatives to Big Tech apps. Compare up to four products on ownership, price and licensing, then check the dated sources.",
+      "description": "Find alternatives to Big Tech apps. Compare up to four products on ownership, price and licensing, then check the dated sources. Answers can start with paid placements, which are labelled.",
       "category": "Knowledge",
       "trustTier": "official-http-oauth",
       "transport": "http",
@@ -84,7 +84,7 @@
       "schemaVersion": "threebot-connector-v1",
       "id": "apimaster",
       "name": "APIMaster MCP",
-      "description": "Generate images and videos and retrieve jobs by task ID. Generation uses your APIMaster balance.",
+      "description": "Generate images and videos, retrieve jobs by task ID, and run SEO data queries. Generation and data queries use your APIMaster balance.",
       "category": "Design",
       "trustTier": "official-http-oauth",
       "transport": "http",
@@ -100,7 +100,7 @@
       "url": "https://apimaster.ai/mcp",
       "auth": {
         "type": "oauth",
-        "note": "Authorize the connection with your APIMaster account. Generation uses your APIMaster balance."
+        "note": "Authorize the connection with your APIMaster account. Generation and data queries use your APIMaster balance."
       }
     },
     {
@@ -246,7 +246,7 @@
       "schemaVersion": "threebot-connector-v1",
       "id": "depot",
       "name": "Depot",
-      "description": "Investigate failed CI runs and container builds, compare usage, and search the docs through Depot's hosted MCP server.",
+      "description": "Investigate failed CI runs and container builds, retry failed jobs, compare usage, and search the docs through Depot's hosted MCP server.",
       "category": "Infrastructure",
       "trustTier": "official-http-oauth",
       "transport": "http",
@@ -366,7 +366,7 @@
       "auth": {
         "type": "oauth",
         "clientRegistration": "dynamic",
-        "note": "Sign in on the Leadsets page by pasting your Leadsets API key and clicking Allow."
+        "note": "Sign in on the Leadsets page by pasting your Leadsets API key and clicking Allow. Lookups and email checks use your Leadsets plan's record allowance."
       }
     },
     {
@@ -418,14 +418,14 @@
       "url": "https://mcp.magichour.ai/",
       "auth": {
         "type": "oauth",
-        "note": "Sign in with your Magic Hour account. Generations use your Magic Hour credits."
+        "note": "Sign in with your Magic Hour account. Generations use your Magic Hour credits, and your assistant can permanently delete projects."
       }
     },
     {
       "schemaVersion": "threebot-connector-v1",
       "id": "martllm",
       "name": "MartLLM",
-      "description": "Make videos, pictures, music and speech from one MartLLM account through MartLLM's hosted MCP server: find a model and its price, get a free quote, then start the job and fetch the file.",
+      "description": "Make videos, pictures, music and speech through MartLLM's hosted MCP server, with a free quote first. It can also build Facebook ad campaigns, post to a connected shop and call sites with keys you saved in MartLLM.",
       "category": "Design",
       "trustTier": "official-http-oauth",
       "transport": "http",
@@ -444,7 +444,7 @@
       "auth": {
         "type": "oauth",
         "clientRegistration": "dynamic",
-        "note": "Sign in with a MartLLM account and press Allow. What the connector makes is paid from that account's prepaid balance, under the same per-key spend limits as the API."
+        "note": "Sign in and press Allow; you can set a spending limit there. Generation uses your prepaid balance. Facebook campaigns are built paused, and it can turn ads on only if you allow that in MartLLM's settings."
       }
     },
     {

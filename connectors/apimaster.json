@@ -2,7 +2,7 @@
   "schemaVersion": "threebot-connector-v1",
   "id": "apimaster",
   "name": "APIMaster MCP",
-  "description": "Generate images and videos and retrieve jobs by task ID. Generation uses your APIMaster balance.",
+  "description": "Generate images and videos, retrieve jobs by task ID, and run SEO data queries. Generation and data queries use your APIMaster balance.",
   "category": "Design",
   "trustTier": "official-http-oauth",
   "transport": "http",
@@ -10,10 +10,14 @@
   "vendor": "APIMaster",
   "homepage": "https://apimaster.ai",
   "docsUrl": "https://apimaster.ai/mcp/setup",
-  "tags": ["design", "images", "video"],
+  "tags": [
+    "design",
+    "images",
+    "video"
+  ],
   "url": "https://apimaster.ai/mcp",
   "auth": {
     "type": "oauth",
-    "note": "Authorize the connection with your APIMaster account. Generation uses your APIMaster balance."
+    "note": "Authorize the connection with your APIMaster account. Generation and data queries use your APIMaster balance."
   }
 }

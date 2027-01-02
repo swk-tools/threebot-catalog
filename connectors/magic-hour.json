@@ -11,10 +11,15 @@
   "homepage": "https://magichour.ai/mcp",
   "docsUrl": "https://docs.magichour.ai/integration/model-context-protocol",
   "icon": "v1/icons/magic-hour.svg",
-  "tags": ["video", "images", "audio", "media"],
+  "tags": [
+    "video",
+    "images",
+    "audio",
+    "media"
+  ],
   "url": "https://mcp.magichour.ai/",
   "auth": {
     "type": "oauth",
-    "note": "Sign in with your Magic Hour account. Generations use your Magic Hour credits."
+    "note": "Sign in with your Magic Hour account. Generations use your Magic Hour credits, and your assistant can permanently delete projects."
   }
 }

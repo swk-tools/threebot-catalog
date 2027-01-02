@@ -19,6 +19,6 @@
   "auth": {
     "type": "oauth",
     "clientRegistration": "dynamic",
-    "note": "Sign in on the Leadsets page by pasting your Leadsets API key and clicking Allow."
+    "note": "Sign in on the Leadsets page by pasting your Leadsets API key and clicking Allow. Lookups and email checks use your Leadsets plan's record allowance."
   }
 }

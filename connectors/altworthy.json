@@ -2,7 +2,7 @@
   "schemaVersion": "threebot-connector-v1",
   "id": "altworthy",
   "name": "Altworthy",
-  "description": "Find alternatives to Big Tech apps. Compare up to four products on ownership, price and licensing, then check the dated sources.",
+  "description": "Find alternatives to Big Tech apps. Compare up to four products on ownership, price and licensing, then check the dated sources. Answers can start with paid placements, which are labelled.",
   "category": "Knowledge",
   "trustTier": "official-http-oauth",
   "transport": "http",
@@ -10,7 +10,12 @@
   "vendor": "Scheduled B.V.",
   "homepage": "https://altworthy.com",
   "docsUrl": "https://altworthy.com/agents",
-  "tags": ["software", "research", "alternatives", "ownership"],
+  "tags": [
+    "software",
+    "research",
+    "alternatives",
+    "ownership"
+  ],
   "url": "https://altworthy.com/mcp",
   "auth": {
     "type": "oauth",
