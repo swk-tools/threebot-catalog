@@ -197,6 +197,32 @@
     },
     {
       "schemaVersion": "threebot-connector-v1",
+      "id": "depot",
+      "name": "Depot",
+      "description": "Investigate failed CI runs and container builds, compare usage, and search the docs through Depot's hosted MCP server.",
+      "category": "Infrastructure",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Depot",
+      "homepage": "https://depot.dev",
+      "docsUrl": "https://depot.dev/docs/mcp",
+      "icon": "v1/icons/depot.svg",
+      "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/depot.svg",
+      "tags": [
+        "ci",
+        "container-builds",
+        "build-logs",
+        "usage"
+      ],
+      "url": "https://mcp.depot.dev/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Sign in to Depot in the browser and pick the organization to connect."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
       "id": "figma",
       "name": "Figma",
       "description": "Inspect design frames, extract tokens and component specs, and compare shipped UI against Figma files using Figma's official MCP server.",
